@@ -31,7 +31,7 @@ to create a new release, simply navigate to [the releases page](https://github.c
 
 * detecting no-op changes
   * currently every commit is submitted to phabricator each time, even if it hold no changes or fixup commits
-  * we could store a file in `.hg`/`.git` that tracks a map of hash(es) to revisions, and only submit if the hash changes
+  * we could store a file in `.hg`/`.git` that tracks a map of revisions to hash(es), and only submit if the hash changes
 
 * handling of fixup commits
   * consider `A -> B -> C`, already submitted to phabricator, and `A` needs a fixup commit
