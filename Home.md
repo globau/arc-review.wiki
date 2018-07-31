@@ -29,6 +29,8 @@ to create a new release, simply navigate to [the releases page](https://github.c
 
 # musings
 
+_in no particular order_
+
 * detecting no-op changes
   * currently every commit is submitted to phabricator each time, even if it hold no changes or fixup commits
   * we could store a file in `.hg`/`.git` that tracks a map of revisions to hash(es), and only submit if the hash changes
@@ -42,3 +44,16 @@ to create a new release, simply navigate to [the releases page](https://github.c
 * stack reordering after the initial submission
   * building upon tracking hash(es) to revisions, store the order of the commits between submissions
   * using a currently non-existent phabricator api calls, remove the dependencies on the old revisions, submit the new stack with updated dependencies, then abandon orphaned revisions
+
+* add support for "test plan"
+  * there's currently no way to set this, which can be useful to provide data to the reviewer
+  * maybe a switch that accepts an option string, or opens an editor?  like `-m` on hg/git
+
+* support for bug-less needs to be added
+  * only via the `NO BUG` marker in the commit description (as per the commit hook)[https://hg.mozilla.org/hgcustom/version-control-tools/file/tip/hghooks/mozhghooks/commit-message.py#l26]
+  * i don't think supporting `NO BUG` as a command line switch is the right thing to do; this is an override and its usage should be on the decline
+  * when automatic bug creation happens then we can add a switch for that
+
+* comments with an arc-modified commit description (ie. with `test plan`, `subscribers`, etc) should be handled better
+  * currently they should be detected and rejected by this script
+  * instead we should parse out the just the data we need (title, body, reviewers, bug-id, and maybe test plan) and reformat to follow mozilla standards
