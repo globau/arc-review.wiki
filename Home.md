@@ -16,26 +16,21 @@ _including, but not limited to:_
 
 * reading a single char from the user needs to change to something like (via [stack overflow](https://stackoverflow.com/a/36974338/953)) but with a fallback to `readline()` mostly for IDE support:
 ```
-def getChar():
+def get_char():
     try:
         # for Windows-based systems
-        import msvcrt # If successful, we are on Windows
+        import msvcrt  # If successful, we are on Windows
         return msvcrt.getch()
-
     except ImportError:
         # for POSIX-based systems (with termios & tty support)
         import tty, sys, termios  # raises ImportError if unsupported
-
         fd = sys.stdin.fileno()
-        oldSettings = termios.tcgetattr(fd)
-
+        old_term_attrs = termios.tcgetattr(fd)
         try:
             tty.setcbreak(fd)
-            answer = sys.stdin.read(1)
+            return sys.stdin.read(1)
         finally:
-            termios.tcsetattr(fd, termios.TCSADRAIN, oldSettings)
-
-        return answer
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_term_attrs)
 ```
 
 ## git support
