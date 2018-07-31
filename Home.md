@@ -14,6 +14,30 @@ _including, but not limited to:_
 
 * arc requires a full path to the `EDITOR`, which is different from `hg`; find the editor on the path and update `EDITOR` if required
 
+* reading a single char from the user needs to change to something like (via [stack overflow](https://stackoverflow.com/a/36974338/953)) but with a fallback to `readline()` mostly for IDE support:
+```
+def getChar():
+    try:
+        # for Windows-based systems
+        import msvcrt # If successful, we are on Windows
+        return msvcrt.getch()
+
+    except ImportError:
+        # for POSIX-based systems (with termios & tty support)
+        import tty, sys, termios  # raises ImportError if unsupported
+
+        fd = sys.stdin.fileno()
+        oldSettings = termios.tcgetattr(fd)
+
+        try:
+            tty.setcbreak(fd)
+            answer = sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, oldSettings)
+
+        return answer
+```
+
 ## git support
 
 * crib from [phlay](https://github.com/mystor/phlay/blob/master/phlay)
