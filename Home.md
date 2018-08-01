@@ -57,6 +57,7 @@ _in no particular order_
 * detecting no-op changes
   * currently every commit is submitted to phabricator each time, even if it hold no changes or fixup commits
   * we could store a file in `.hg`/`.git` that tracks a map of revisions to hash(es), and only submit if the hash changes
+    * except this isn't enough, because the hash will change if any of a commit's parents are modified
 
 * handling of fixup commits
   * consider `A -> B -> C`, already submitted to phabricator, and `A` needs a fixup commit
