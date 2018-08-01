@@ -84,4 +84,5 @@ _in no particular order_
 
 * validate reviewers prior to submission
   * valid as per phabricator
+  * call `arc call-conduit {blah}`
   * maybe checking their status in bugzilla?  [bug 1320976](https://bugzilla.mozilla.org/show_bug.cgi?id=1320976)
