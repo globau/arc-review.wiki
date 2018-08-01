@@ -40,6 +40,10 @@ def get_char():
 
 ## python 3
 
+until [bug 636155](https://bugzilla.mozilla.org/show_bug.cgi?id=636155) is fixed we can't rely on python 3 being available.
+
+right now we need to support both py2 and py3; once py3 is required to build firefox we can drop py2 support.
+
 # self-update and new releases
 
 the self-updating code is simple; it queries [github's release api](https://api.github.com/repos/globau/arc-review/releases/latest) for the `published_at` timestamp, and will notify that an update is required if that timestamp is newer than the timestamp of the `review` script.
