@@ -73,7 +73,7 @@ _in no particular order_
   * maybe a switch that accepts an option string, or opens an editor?  like `-m` on hg/git
 
 * support for bug-less needs to be added
-  * only via the `NO BUG` marker in the commit description (as per the commit hook)[https://hg.mozilla.org/hgcustom/version-control-tools/file/tip/hghooks/mozhghooks/commit-message.py#l26]
+  * only via the `NO BUG` marker in the commit description [as per the commit hook](https://hg.mozilla.org/hgcustom/version-control-tools/file/tip/hghooks/mozhghooks/commit-message.py#l26)
   * i don't think supporting `NO BUG` as a command line switch is the right thing to do; this is an override and its usage should be on the decline
   * when automatic bug creation happens then we can add a switch for that
 
@@ -83,4 +83,4 @@ _in no particular order_
 
 * validate reviewers prior to submission
   * valid as per phabricator
-  * maybe checking their status in bugzilla?  (bug 1320976)[https://bugzilla.mozilla.org/show_bug.cgi?id=1320976]
+  * maybe checking their status in bugzilla?  [bug 1320976](https://bugzilla.mozilla.org/show_bug.cgi?id=1320976)
