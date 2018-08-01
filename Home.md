@@ -71,7 +71,7 @@ _in no particular order_
 
 * add support for "test plan"
   * there's currently no way to set this, which can be useful to provide data to the reviewer
-  * maybe a switch that accepts an option string, or opens an editor?  like `-m` on hg/git
+  * probably simplest to parse it out of the commit message, following arc's formatting
 
 * support for bug-less needs to be added
   * only via the `NO BUG` marker in the commit description [as per the commit hook](https://hg.mozilla.org/hgcustom/version-control-tools/file/tip/hghooks/mozhghooks/commit-message.py#l26)
