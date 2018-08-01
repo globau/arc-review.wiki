@@ -76,3 +76,7 @@ _in no particular order_
 * comments with an arc-modified commit description (ie. with `test plan`, `subscribers`, etc) should be handled better
   * currently they should be detected and rejected by this script
   * instead we should parse out the just the data we need (title, body, reviewers, bug-id, and maybe test plan) and reformat to follow mozilla standards
+
+* validate reviewers prior to submission
+  * valid as per phabricator
+  * maybe checking their status in bugzilla?  (bug 1320976)[https://bugzilla.mozilla.org/show_bug.cgi?id=1320976]
