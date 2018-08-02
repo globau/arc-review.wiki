@@ -89,3 +89,5 @@ _in no particular order_
 
 * more unit tests
   * functions that are standalone should be unit tested, current coverage is very minimal
+
+* hook up to circle-ci
