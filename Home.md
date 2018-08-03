@@ -47,8 +47,8 @@ def get_char():
 ## python 3
 
 until [bug 636155](https://bugzilla.mozilla.org/show_bug.cgi?id=636155) is fixed we can't rely on python 3 being available.
-
 right now we need to support both py2 and py3; once py3 is required to build firefox we can drop py2 support.
+(the following day) that bug is now fixed.
 
 # self-update and new releases
 
