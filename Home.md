@@ -2,6 +2,12 @@
 
 in order of priority:
 
+## interactions with `mq`
+
+* i received a report that if you run it on top of mq it "causes chaos" and work loss
+* verify the issue, then detect if mq is in the mix and refuse to run
+* as mq is deprecated, actual support for it isn't a priority
+
 ## windows support
 
 _including, but not limited to:_
