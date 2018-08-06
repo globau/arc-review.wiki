@@ -74,6 +74,7 @@ _in no particular order_
 * stack reordering after the initial submission
   * building upon tracking hash(es) to revisions, store the order of the commits between submissions
   * using a currently non-existent phabricator api calls, remove the dependencies on the old revisions, submit the new stack with updated dependencies, then abandon orphaned revisions
+  * first steps here are to chat with upstream about the missing api call
 
 * add support for "test plan"
   * there's currently no way to set this, which can be useful to provide data to the reviewer
