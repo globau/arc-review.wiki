@@ -2,12 +2,6 @@
 
 in order of priority:
 
-## interactions with `mq`
-
-* i received a report that if you run it on top of mq it "causes chaos" and work loss
-* verify the issue, then detect if mq is in the mix and refuse to run
-* as mq is deprecated, actual support for it isn't a priority
-
 ## windows support
 
 _including, but not limited to:_
@@ -98,3 +92,7 @@ _in no particular order_
   * functions that are standalone should be unit tested, current coverage is very minimal
 
 * hook up to circle-ci
+
+* integrate with mq
+  * currently we just abort if mq is being used
+  * it _might_ be possible to make this work with mq (even though mq is deprecated)
